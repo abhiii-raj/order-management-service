@@ -9,11 +9,8 @@ import com.abhiraj.userservice.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 
 
 @Service
@@ -53,7 +50,7 @@ public class UserService {
                         new UserNotFoundException("User not found with id "+ id));
 
         String email = normalizeEmail(requestDto.getEmail());
-        if(userRepository.existsByEmailandIdNot(email, id)){
+        if(userRepository.existsByEmailAndIdNot(email, id)){
             throw new DuplicateEmailException("Email already used by another user: "+email);
         }
         user.setName(requestDto.getName().trim());
