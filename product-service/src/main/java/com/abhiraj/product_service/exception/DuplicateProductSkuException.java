@@ -1,4 +1,7 @@
 package com.abhiraj.product_service.exception;
 
-public class DuplicateProductSkuException {
+public class DuplicateProductSkuException extends RuntimeException{
+    public DuplicateProductSkuException(String message){
+        super(message);
+    }
 }
